@@ -185,7 +185,8 @@ def maintenance(tg: Telegram, state: State, cfg: dict) -> None:
         state.data["heartbeat_day"] = today  # marked first: a chart problem must not repeat this
         if monday:
             cmd_bieudo(tg, state, None, "sjc 7")  # the week at a glance (no-op without history)
-    petrol_reminder(tg, state, now)
+    if cfg.get("petrol_reminder", False):  # off by default: price messages = only real changes
+        petrol_reminder(tg, state, now)
     token_warning(tg, state, cfg)
     watchdog(tg, state, WATCHED, cfg.get("interval_seconds", 60))
 

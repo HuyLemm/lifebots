@@ -2,6 +2,7 @@
 interval_seconds = 60           # kiểm tra mỗi phút: giá vừa đổi là báo ngay
 cron_token_expires = "2027-11-26"  # ngày hết hạn token GitHub của cron-job.org (nhắc trước 14 ngày)
 token_warn_days = 14
+petrol_reminder = false          # nhắc chiều thứ Năm "sắp có kỳ điều hành giá xăng"; TẮT: chỉ báo khi giá thật sự đổi
 morning_hour = -1               # bản tin buổi sáng (giá + thời tiết + tin nổi bật); đang TẮT, đặt 7 để bật lúc 7h
 heartbeat_hour = -1            # bản tin "LifeBots còn sống" (thứ Hai kèm tóm tắt + biểu đồ tuần); đang TẮT, đặt 9 để bật lúc 9h
 
