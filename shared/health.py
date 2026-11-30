@@ -20,12 +20,13 @@ def _interval(name: str) -> int:
         return 600
 
 
-CI = bool(os.environ.get("LIFEBOTS_CI"))  # scheduled runs: GitHub cron is routinely 5-30 min late
+CI = bool(os.environ.get("LIFEBOTS_CI"))  # scheduled runs: a bot only wakes when the trigger fires
+STALE_SECONDS = int(os.environ.get("LIFEBOTS_STALE_SECONDS", "4500"))  # silence that counts as dead (CI)
 
 
 def _limit(name: str) -> float:
     """Seconds of silence after which a bot counts as dead."""
-    return max(3 * _interval(name), 4500 if CI else 600)
+    return max(3 * _interval(name), STALE_SECONDS if CI else 600)
 
 
 def bot_age(name: str) -> float | None:
@@ -43,7 +44,7 @@ def bot_age(name: str) -> float | None:
 def watchdog(tg: Telegram, state: State, watch: list[str], my_interval: int) -> None:
     """Alert once when a watched bot goes silent, and once when it comes back."""
     gap = time.time() - state.data.get("last_check", time.time())
-    if gap > max(3 * my_interval, 4500 if CI else 0):
+    if gap > max(3 * my_interval, STALE_SECONDS if CI else 0):
         return  # this machine/bot was asleep: everybody looks stale, don't cry wolf
     flags = state.data.setdefault("watch", {})
     for name in watch:

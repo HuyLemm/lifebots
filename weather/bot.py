@@ -397,16 +397,23 @@ def summary(d: dict, place: str, hrs: int, now: datetime, outlook: bool = False)
     return "\n".join(lines)
 
 
-def due_slot(now: datetime, report_hours: list[int], last: str | None) -> str | None:
+def due_slot(
+    now: datetime, report_hours: list[int], last: str | None, late_minutes: float | None = None
+) -> str | None:
     """Slot key like '2026-11-25-12' for the latest report hour that has passed and is unsent.
 
-    A late scheduler (GitHub cron can be hours late) still delivers the report at its first run
-    after the slot, labelled with the real time; if several slots were missed only the latest is
-    sent (an old forecast is useless).
+    By default a late scheduler still delivers the report at its first run after the slot,
+    labelled with the real time; if several slots were missed only the latest is sent (an old
+    forecast is useless). With `late_minutes` the slot is only valid for that long after its
+    hour: a trigger that comes at any other time (say 10h for the 8h slot) does nothing.
     """
     passed = [h for h in sorted(report_hours) if h <= now.hour]
     if not passed:
         return None
+    if late_minutes is not None:
+        slot_start = now.replace(hour=passed[-1], minute=0, second=0, microsecond=0)
+        if now - slot_start > timedelta(minutes=late_minutes):
+            return None
     key = f"{now:%Y-%m-%d}-{passed[-1]}"
     return None if key == last else key
 
@@ -569,9 +576,16 @@ def check_place(
     place = esc(p["name"])
     today = f"{now:%Y-%m-%d}"
     due = [(k, t) for k, cooldown, t in anomalies(d, cfg, hrs) if _cooled(store, k, cooldown)]
-    slot = due_slot(now, cfg.get("report_hours", [0, 8, 12, 16, 20]), store.get("last_report"))
+    slot = due_slot(
+        now,
+        cfg.get("report_hours", [0, 8, 12, 16, 20]),
+        store.get("last_report"),
+        cfg.get("slot_late_minutes"),  # None = deliver late; 59 = only within the slot's hour
+    )
 
     with_summary = bool(slot or args.now)
+    if not with_summary and not cfg.get("alerts_outside_slots", True):
+        due = []  # a trigger outside the report hours must stay silent (alerts wait for a slot)
     want_outlook = (
         with_summary
         and bool(d.get("outlook"))

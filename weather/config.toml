@@ -6,6 +6,8 @@ longitude = 106.70
 
 # Mỗi ngày gửi thời tiết hiện tại + tỉ lệ mưa vào các giờ này (giờ máy, 0-23)
 report_hours = [0, 8, 12, 16, 20]
+slot_late_minutes = 59          # mỗi mốc chỉ hợp lệ trong 59 phút đầu của giờ đó: trigger đến giờ khác thì bỏ qua
+alerts_outside_slots = false    # false = KHÔNG gửi cảnh báo ngoài các giờ báo (cảnh báo được gộp vào bản tin của mốc)
 
 # Cảnh báo bất thường (chỉ báo khi vượt ngưỡng)
 look_ahead_hours = 3            # "sắp mưa" = trong bao nhiêu giờ tới

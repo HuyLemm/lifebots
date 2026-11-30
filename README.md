@@ -35,8 +35,8 @@ Mỗi folder bot có: `bot.py`, `config.toml` (chỉnh thông số), `.env` (tok
 Mọi bot: `/help` (danh sách lệnh), `/status` (tình trạng), `/now` (gửi ngay bản hiện tại), `/pause`, `/resume`. Chỉ chat của bạn (`TELEGRAM_CHAT_ID`) được nghe lệnh.
 Bot **price**: `/bao sjc 130` (báo khi SJC bán ra ≤ 130 triệu; `/bao btc trên 70000` báo khi ≥), `/dsbao`, `/xoabao <số|all>`, `/bieudo sjc 30` (biểu đồ 30 ngày). Mã: sjc, nhan, pnj, pnj24k, xau, usd, bac, btc, brent, ron95 (bac, btc, brent chỉ hoạt động khi bật tracker tương ứng trong price/config.toml).
 Bot **stuff**: `/keywords`, `/add <từ>`, `/del <từ>`, hoặc bấm nút 🚫 dưới tin để bỏ từ khoá đã khớp. Thêm: `/theodoi <từ>` (deal chứa từ này luôn được báo, gắn 🔥, gửi trước), `/botheodoi`, `/dstheodoi`; `/chan <từ>` (không bao giờ báo deal chứa từ này), `/bochan`, `/dschan`; `/tincay <hãng>` (cộng điểm ⭐ và gắn ✅), `/botincay`, `/dstincay`. Deal có điểm ⭐ 0–5, dòng 📉 "rẻ hơn lần trước", ⏳ hạn dùng và nhắc ⏰ trước khi hết hạn; `min_score` trong config (mặc định 0 = không bỏ deal nào).
-Bot **news**: `/tat <chủ đề>`, `/bat <chủ đề>`, `/chude` (công nghệ, thế giới, kinh tế, vụ án); `/chan <từ>`, `/bochan`, `/tuchan`; `/uutien <từ>` (gắn 🔥, gửi trước, bỏ qua lọc từ khoá của nguồn), `/bouutien`, `/dsuutien`; nút **📌 Đọc sau** dưới mỗi tin, `/doclai`, `/xoadoclai` (Chủ nhật 19h tự nhắc danh sách). Tóm tắt AI tuỳ chọn: `[ai] enabled = true` + secret `ANTHROPIC_API_KEY` (mặc định tắt).
-Bot **weather**: `/diadiem`, `/them <tên>` (tra toạ độ tự động, tối đa 4 nơi thêm), `/bo <tên>`; nhắc trước khi ra đường qua `commute_times` trong config.
+Bot **news**: tin mới vào **hàng đợi**, mỗi 2 giờ chỉ nhả ~7 tin (`release_per_2h`, 🔥 và công nghệ trước, tin cũ trước; tin chờ quá 36 giờ bị bỏ). `/tat <chủ đề>`, `/bat <chủ đề>`, `/chude` (công nghệ, thế giới, kinh tế, vụ án); `/chan <từ>`, `/bochan`, `/tuchan`; `/uutien <từ>` (gắn 🔥, gửi trước, bỏ qua lọc từ khoá của nguồn), `/bouutien`, `/dsuutien`; nút **📌 Đọc sau** dưới mỗi tin, `/doclai`, `/xoadoclai` (Chủ nhật 19h tự nhắc danh sách). Tóm tắt AI tuỳ chọn: `[ai] enabled = true` + secret `ANTHROPIC_API_KEY` (mặc định tắt).
+Bot **weather**: chỉ gửi đúng các giờ báo `report_hours` (trong 59 phút đầu của giờ đó), trigger vào giờ khác thì im lặng; cảnh báo bất thường được gộp vào bản tin của mốc (`alerts_outside_slots = false`). `/diadiem`, `/them <tên>` (tra toạ độ tự động, tối đa 4 nơi thêm), `/bo <tên>`; nhắc trước khi ra đường qua `commute_times` trong config.
 Thay đổi bằng lệnh lưu trong `state.json`, không cần sửa file.
 
 ## Độ tin cậy (đã xử lý)
@@ -85,7 +85,7 @@ Bot chỉ gọi ra ngoài, **không cần mở cổng nào**, và 4 bot dùng kh
 Máy 1 GB nên thêm swap: `sudo fallocate -l 1G /swapfile && sudo chmod 600 /swapfile && sudo mkswap /swapfile && sudo swapon /swapfile`.
 
 ## Chạy bằng GitHub Actions (không thẻ, không server)
-Bot chạy theo lịch trên máy chủ miễn phí của GitHub, `git push` là deploy. Đánh đổi: lệnh Telegram (`/status`...) trả lời ở lượt chạy kế tiếp, và **lịch `schedule` của GitHub rất thưa** (có thể chỉ vài lượt mỗi ngày). Vì vậy dùng thêm **cron-job.org** (miễn phí) gọi API `workflow_dispatch` mỗi 15 phút, xem mục dưới.
+Bot chạy theo lịch trên máy chủ miễn phí của GitHub, `git push` là deploy. Đánh đổi: lệnh Telegram (`/status`...) trả lời ở lượt chạy kế tiếp, và **lịch `schedule` của GitHub rất thưa** (có thể chỉ vài lượt mỗi ngày). Vì vậy workflow **chỉ** chạy khi **cron-job.org** (miễn phí) gọi API `workflow_dispatch` (đã bỏ lịch `schedule` của GitHub vì nó chạy vào giờ ngẫu nhiên), xem mục dưới.
 
     winget install --id GitHub.cli -e      # 1 lần; mở terminal mới
     gh auth login                          # 1 lần
@@ -97,8 +97,10 @@ Script tạo repo **công khai** (gói free chỉ không giới hạn phút ch�
 - Mỗi lần push, workflow `tests` chạy `ruff` + `pytest` (tab Actions). Biểu đồ cần Pillow, workflow tự cài.
 
 ### cron-job.org (lịch đều đặn)
+> **Múi giờ:** trong form của job, đặt *Time zone* = `Asia/Ho_Chi_Minh`. Nếu để UTC thì "giờ chẵn" sẽ rơi vào giờ lẻ ở Việt Nam (UTC+7). Hoặc giữ UTC và chọn các giờ lẻ 1,3,5...23.
+> Các giờ báo của weather (0h, 8h, 12h, 16h, 20h, theo giờ máy chạy = Asia/Ho_Chi_Minh) đều là giờ chẵn nên cần trigger rơi đúng các giờ đó.
 1. GitHub → Settings → Developer settings → Fine-grained token: chỉ repo này, quyền **Actions: Read and write**, hạn 1 năm.
-2. cron-job.org → Create cronjob: URL `https://api.github.com/repos/<user>/<repo>/actions/workflows/lifebots.yml/dispatches`, mỗi 15 phút, method **POST**, body `{"ref":"main"}`, header `Authorization: Bearer <token>`, `Accept: application/vnd.github+json`, `Content-Type: application/json`, `X-GitHub-Api-Version: 2022-11-28`. Thành công = HTTP 204.
+2. cron-job.org → Create cronjob: URL `https://api.github.com/repos/<user>/<repo>/actions/workflows/lifebots.yml/dispatches`, theo giờ bạn chọn (hiện: 2 giờ một lần vào giờ chẵn 0h, 2h, 4h... **theo giờ Việt Nam**), method **POST**, body `{"ref":"main"}`, header `Authorization: Bearer <token>`, `Accept: application/vnd.github+json`, `Content-Type: application/json`, `X-GitHub-Api-Version: 2022-11-28`. Thành công = HTTP 204.
 3. Settings của cron-job.org: bật **thông báo email khi job lỗi** (token hết hạn, GitHub từ chối...).
 4. Ghi ngày hết hạn token vào `cron_token_expires` trong `price/config.toml`: bot price nhắc mỗi ngày trong 14 ngày cuối.
 - Lưu ý điều khoản: GitHub cấm dùng Actions như "serverless computing"; tải ở đây rất nhẹ nhưng vẫn là vùng xám. Phương án dự phòng: máy ảo + `deploy/deploy.ps1`.

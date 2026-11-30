@@ -29,6 +29,7 @@ from shared.feeds import (  # noqa: F401  (matches re-exported for tests)
     article_image,
     fetch_items,
     matches,
+    parse_time,
     posted_line,
     short_time,
 )
@@ -440,6 +441,78 @@ def single_message(
     return f"{head}{title}{note}{tail}", item["link"]
 
 
+QUEUE_TTL = 36 * 3600  # a story still waiting after 36 h is stale news: dropped
+QUEUE_MAX = 300
+
+
+def to_row(entry: tuple[int, str, str, dict], now: float) -> dict:
+    """A queue entry as plain JSON (the state file)."""
+    pri, topic, src, item = entry
+    pub = item.get("published")
+    return {
+        "k": item["link"],
+        "t": item["title"],
+        "x": (item.get("text") or "")[:400],
+        "i": item.get("image"),
+        "p": pub.isoformat() if pub else None,
+        "prio": bool(item.get("prio")),
+        "topic": topic,
+        "src": src,
+        "pri": pri,
+        "ts": now,
+    }
+
+
+def from_row(row: dict) -> tuple[int, str, str, dict]:
+    item = {
+        "title": row["t"],
+        "link": row["k"],
+        "text": row.get("x", ""),
+        "image": row.get("i"),
+        "published": parse_time(row.get("p")),
+    }
+    if row.get("prio"):
+        item["prio"] = True
+    return row["pri"], row["topic"], row["src"], item
+
+
+def release_quota(last_release: float | None, now: float, rate: int, cap: int, manual: bool) -> int:
+    """How many queued stories go out on this run: `rate` per 2 hours of elapsed time (so a
+    2-hourly trigger releases `rate`, a 15-minute one about rate/8), at least 1, at most `cap`.
+    The elapsed time is capped at 4 h so a long gap does not become one big burst."""
+    hours = 2.0 if last_release is None else min(max((now - last_release) / 3600, 0.0), 4.0)
+    quota = max(1, round(rate * hours / 2))
+    return min(max(quota, rate) if manual else quota, cap)
+
+
+def release_from_queue(state, fresh, deliver, mark, now: float, rate: int, cap: int, manual: bool):
+    """New stories join the persistent queue (and count as 'seen' at once, so nothing is queued
+    twice); each run sends only the next few, 🔥 first then tech..., oldest first. A story leaves
+    the queue only AFTER Telegram accepted it, so a failed send is retried on the next run."""
+    queue = state.data.setdefault("queue", [])
+    have = {r["k"] for r in queue}
+    for entry in fresh:
+        if entry[3]["link"] not in have:
+            queue.append(to_row(entry, now))
+            have.add(entry[3]["link"])
+        mark(entry)
+    queue[:] = [r for r in queue if now - r["ts"] <= QUEUE_TTL]
+    if len(queue) > QUEUE_MAX:  # keep the most important / newest
+        queue.sort(key=lambda r: (r["pri"], -r["ts"]))
+        del queue[QUEUE_MAX:]
+
+    def order(r: dict) -> tuple:
+        pub = parse_time(r["p"]) if r.get("p") else None
+        return (r["pri"], pub.timestamp() if pub else r["ts"])
+
+    quota = release_quota(state.data.get("last_release"), now, rate, cap, manual)
+    for row in sorted(queue, key=order)[:quota]:
+        deliver(from_row(row))
+        queue.remove(row)  # only after Telegram accepted it
+    state.data["last_release"] = now
+    log.info("news queue: %d waiting after releasing up to %d", len(queue), quota)
+
+
 def check(tg: Telegram, state: State, args, cfg: dict) -> None:
     check_feeds(tg, state, args, cfg)
     weekly_readlater(tg, state)
@@ -537,22 +610,32 @@ def check_feeds(tg: Telegram, state: State, args, cfg: dict) -> None:
                 mark(entry)
         return
     ai_cfg = cfg.get("ai", {})
-    ai_left = ai_cfg.get("max_per_run", 10) if ai_cfg.get("enabled", False) else 0
-    lookups_left = cfg.get("article_image_lookups", 15)  # page fetches per run (6 s timeout each)
-    for entry in fresh[:cap]:
+    budget = {
+        "ai": ai_cfg.get("max_per_run", 10) if ai_cfg.get("enabled", False) else 0,
+        "img": cfg.get("article_image_lookups", 15),  # page fetches per run (6 s timeout each)
+    }
+
+    def deliver(entry: tuple[int, str, str, dict]) -> None:
         item = entry[3]
         summary = None
-        if ai_left > 0:
-            ai_left -= 1
+        if budget["ai"] > 0:
+            budget["ai"] -= 1
             summary = ai_summary(item, ai_cfg)
         text, link = single_message(entry, summary, bool(item.get("prio")))
         rid = remember_for_button(state, item["title"], link, now)
         buttons = [[{"text": "📌 Đọc sau", "callback_data": f"rl:{rid}"}]]
         image = item.get("image")
-        if not image and lookups_left > 0:  # the feed has no picture: take the article's own
-            lookups_left -= 1
+        if not image and budget["img"] > 0:  # the feed has no picture: take the article's own
+            budget["img"] -= 1
             image = article_image(item["link"])
         tg.send(text, buttons, photo=image)
+
+    rate = cfg.get("release_per_2h", 0)  # 0 = no queue: send what is new right away
+    if rate:
+        release_from_queue(state, fresh, deliver, mark, now, rate, cap, bool(args.now))
+        return
+    for entry in fresh[:cap]:
+        deliver(entry)
         mark(entry)  # only after Telegram accepted it; failures stay unseen -> retried
 
 

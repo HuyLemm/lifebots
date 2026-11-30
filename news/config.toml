@@ -4,6 +4,7 @@
 interval_seconds = 300          # kiểm tra mỗi lượt chạy (~5 phút, nhanh nhất lịch GitHub cho phép)
 max_per_run = 30                # tối đa mỗi lượt; công nghệ được gửi trước, phần dư gửi lượt sau
 digest_over = 0                 # 0 = mỗi tin một tin nhắn riêng (có ảnh); đặt số > 0 để gộp khi dồn tin
+release_per_2h = 7              # hàng đợi: cứ 2 giờ chỉ nhả ~7 tin (🔥 rồi công nghệ trước, tin cũ trước), phần còn lại chờ lượt sau (tối đa 36 giờ)
 
 # Tóm tắt 1-2 câu bằng AI dưới tiêu đề. MẶC ĐỊNH TẮT. Bật = enabled = true VÀ đặt secret
 # ANTHROPIC_API_KEY (GitHub Secrets / .env của bot news). Lỗi gì thì tin vẫn gửi bình thường.

@@ -1,10 +1,10 @@
 name: LifeBots
 
 # Runs the 4 bots as short jobs on GitHub's free runners (no server, no card).
-# GitHub's cron: fastest every 5 min, often 5-30 min late. State lives on the `state` branch.
+# State lives on the `state` branch.
+# Triggered ONLY by cron-job.org (API call to workflow_dispatch) at the times you choose there, so
+# the bots run at predictable hours. GitHub's own `schedule` fired at random hours and is removed.
 on:
-  schedule:
-    - cron: "2-57/5 * * * *"  # minutes 2,7,12,...: off the busy :00/:05 marks, where GitHub delays cron most
   workflow_dispatch:
 
 concurrency:
@@ -23,6 +23,7 @@ jobs:
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       TZ: Asia/Ho_Chi_Minh
       LIFEBOTS_CI: "1"
+      LIFEBOTS_STALE_SECONDS: "14400"  # trigger every 2 h -> a bot is "silent" after 4 h
       LIFEBOTS_LOG_STDOUT: "1"
       PYTHONUTF8: "1"
     steps:
