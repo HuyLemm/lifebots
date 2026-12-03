@@ -92,3 +92,20 @@ ts,key,label,value,unit
 2026-12-02T16:00:39,pnj:SJC:buy,Vàng miếng SJC · Mua,130400000.0,luong
 2026-12-02T16:00:39,pnj:SJC:sell,Vàng miếng SJC · Bán,134900000.0,luong
 2026-12-02T22:00:42,xau,XAU/USD,3659.370117,usd_oz
+2026-12-03T08:00:35,pnj:N24K:buy,Nhẫn trơn PNJ 24K · Mua,125800000.0,luong
+2026-12-03T08:00:35,pnj:N24K:sell,Nhẫn trơn PNJ 24K · Bán,132000000.0,luong
+2026-12-03T10:00:39,sjc:SJC 1L-10L:buy,SJC 1L-10L · Mua,131000000.0,luong
+2026-12-03T10:00:39,sjc:SJC 1L-10L:sell,SJC 1L-10L · Bán,135500000.0,luong
+2026-12-03T10:00:39,"sjc:Nhẫn SJC 99,99%:buy","Nhẫn SJC 99,99% · Mua",130800000.0,luong
+2026-12-03T10:00:39,"sjc:Nhẫn SJC 99,99%:sell","Nhẫn SJC 99,99% · Bán",135300000.0,luong
+2026-12-03T10:00:39,pnj:SJC:buy,Vàng miếng SJC · Mua,131000000.0,luong
+2026-12-03T10:00:39,pnj:SJC:sell,Vàng miếng SJC · Bán,135500000.0,luong
+2026-12-03T10:00:39,pnj:N24K:buy,Nhẫn trơn PNJ 24K · Mua,127000000.0,luong
+2026-12-03T12:00:37,sjc:SJC 1L-10L:buy,SJC 1L-10L · Mua,132000000.0,luong
+2026-12-03T12:00:37,sjc:SJC 1L-10L:sell,SJC 1L-10L · Bán,136000000.0,luong
+2026-12-03T12:00:37,"sjc:Nhẫn SJC 99,99%:buy","Nhẫn SJC 99,99% · Mua",131800000.0,luong
+2026-12-03T12:00:37,"sjc:Nhẫn SJC 99,99%:sell","Nhẫn SJC 99,99% · Bán",135800000.0,luong
+2026-12-03T12:00:37,pnj:SJC:buy,Vàng miếng SJC · Mua,132000000.0,luong
+2026-12-03T12:00:37,pnj:SJC:sell,Vàng miếng SJC · Bán,136000000.0,luong
+2026-12-03T16:00:41,petrol:Xăng E10 RON 95 mức 5,Xăng E10 RON 95 mức 5,20880.0,lit
+2026-12-03T18:00:46,xau,XAU/USD,3737.48999,usd_oz
