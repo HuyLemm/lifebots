@@ -129,3 +129,12 @@ ts,key,label,value,unit
 2026-12-04T16:00:48,xau,XAU/USD,3637.389893,usd_oz
 2026-12-04T22:00:41,xau,XAU/USD,3727.350098,usd_oz
 2026-12-05T00:00:40,xau,XAU/USD,3766.850098,usd_oz
+2026-12-05T08:00:35,pnj:N24K:buy,Nhẫn trơn PNJ 24K · Mua,129000000.0,luong
+2026-12-05T08:00:35,pnj:N24K:sell,Nhẫn trơn PNJ 24K · Bán,134000000.0,luong
+2026-12-05T10:00:46,sjc:SJC 1L-10L:buy,SJC 1L-10L · Mua,134000000.0,luong
+2026-12-05T10:00:46,sjc:SJC 1L-10L:sell,SJC 1L-10L · Bán,138000000.0,luong
+2026-12-05T10:00:46,"sjc:Nhẫn SJC 99,99%:buy","Nhẫn SJC 99,99% · Mua",133800000.0,luong
+2026-12-05T10:00:46,"sjc:Nhẫn SJC 99,99%:sell","Nhẫn SJC 99,99% · Bán",137800000.0,luong
+2026-12-05T10:00:47,pnj:SJC:buy,Vàng miếng SJC · Mua,134000000.0,luong
+2026-12-05T10:00:47,pnj:SJC:sell,Vàng miếng SJC · Bán,138000000.0,luong
+2026-12-05T10:00:47,pnj:N24K:sell,Nhẫn trơn PNJ 24K · Bán,135000000.0,luong
