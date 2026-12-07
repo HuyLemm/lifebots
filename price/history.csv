@@ -139,3 +139,9 @@ ts,key,label,value,unit
 2026-12-05T10:00:47,pnj:SJC:sell,Vàng miếng SJC · Bán,138000000.0,luong
 2026-12-05T10:00:47,pnj:N24K:sell,Nhẫn trơn PNJ 24K · Bán,135000000.0,luong
 2026-12-06T10:00:39,pnj:N24K:sell,Nhẫn trơn PNJ 24K · Bán,133600000.0,luong
+2026-12-07T14:00:38,pnj:SJC:buy,Vàng miếng SJC · Mua,133000000.0,luong
+2026-12-07T14:00:38,pnj:SJC:sell,Vàng miếng SJC · Bán,137000000.0,luong
+2026-12-07T16:00:40,sjc:SJC 1L-10L:buy,SJC 1L-10L · Mua,133000000.0,luong
+2026-12-07T16:00:40,sjc:SJC 1L-10L:sell,SJC 1L-10L · Bán,137000000.0,luong
+2026-12-07T16:00:40,"sjc:Nhẫn SJC 99,99%:buy","Nhẫn SJC 99,99% · Mua",132800000.0,luong
+2026-12-07T16:00:40,"sjc:Nhẫn SJC 99,99%:sell","Nhẫn SJC 99,99% · Bán",136800000.0,luong
