@@ -167,3 +167,13 @@ ts,key,label,value,unit
 2026-12-09T16:00:40,pnj:SJC:sell,Vàng miếng SJC · Bán,136500000.0,luong
 2026-12-09T16:00:40,pnj:N24K:buy,Nhẫn trơn PNJ 24K · Mua,128000000.0,luong
 2026-12-09T16:00:40,pnj:N24K:sell,Nhẫn trơn PNJ 24K · Bán,133000000.0,luong
+2026-12-10T04:00:42,xau,XAU/USD,3842.110107,usd_oz
+2026-12-10T08:00:36,pnj:N24K:buy,Nhẫn trơn PNJ 24K · Mua,130000000.0,luong
+2026-12-10T08:00:36,pnj:N24K:sell,Nhẫn trơn PNJ 24K · Bán,135000000.0,luong
+2026-12-10T10:00:39,pnj:N24K:buy,Nhẫn trơn PNJ 24K · Mua,129000000.0,luong
+2026-12-10T10:00:39,pnj:N24K:sell,Nhẫn trơn PNJ 24K · Bán,134000000.0,luong
+2026-12-10T10:00:39,xau,XAU/USD,3782.850098,usd_oz
+2026-12-10T14:00:36,pnj:N24K:buy,Nhẫn trơn PNJ 24K · Mua,128000000.0,luong
+2026-12-10T14:00:36,pnj:N24K:sell,Nhẫn trơn PNJ 24K · Bán,133000000.0,luong
+2026-12-10T16:00:35,petrol:Xăng E10 RON 95 mức 5,Xăng E10 RON 95 mức 5,21030.0,lit
+2026-12-11T00:00:39,xau,XAU/USD,3733.47998,usd_oz
