@@ -1,28 +1,28 @@
 {
  "values": {
-  "sjc:SJC 1L-10L:sell": 136500000.0,
+  "sjc:SJC 1L-10L:sell": 135300000.0,
   "petrol:Xăng E5 RON 92 mức 2": 18390.0,
-  "sjc:SJC 1L-10L:buy": 132500000.0,
-  "sjc:Nhẫn SJC 99,99%:buy": 132300000.0,
-  "sjc:Nhẫn SJC 99,99%:sell": 136300000.0,
-  "pnj:SJC:buy": 132500000.0,
-  "pnj:SJC:sell": 136500000.0,
-  "pnj:N24K:buy": 128000000.0,
-  "pnj:N24K:sell": 133000000.0,
+  "sjc:SJC 1L-10L:buy": 131300000.0,
+  "sjc:Nhẫn SJC 99,99%:buy": 131100000.0,
+  "sjc:Nhẫn SJC 99,99%:sell": 135100000.0,
+  "pnj:SJC:buy": 131300000.0,
+  "pnj:SJC:sell": 135300000.0,
+  "pnj:N24K:buy": 127000000.0,
+  "pnj:N24K:sell": 132000000.0,
   "petrol:Xăng E10 RON 95 mức 5": 21030.0,
   "petrol:Xăng E10 RON 95 mức 3": 19050.0,
   "petrol:Dầu DO 0,001S mức 5": 27060.0,
   "petrol:Dầu DO 0,05S mức 2": 24960.0,
   "petrol:Dầu hỏa 2-K": 24290.0,
-  "xau": 3733.47998,
-  "usdvnd": 25935.796251,
+  "xau": 3711.689941,
+  "usdvnd": 26044.032629,
   "xag": 41.145,
   "btc": 60552.738281,
   "brent": 90.55
  },
  "heartbeat_day": "2026-11-26",
  "watch": {},
- "last_check": 1796922039.6012323,
+ "last_check": 1797008438.0036328,
  "offset": 460198766,
  "commands_set": true,
  "health": {},
@@ -45,6 +45,6 @@
   "2026-12-08": 2,
   "2026-12-09": 4,
   "2026-12-10": 8,
-  "2026-12-11": 1
+  "2026-12-11": 7
  }
 }
