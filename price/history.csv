@@ -227,3 +227,5 @@ ts,key,label,value,unit
 2026-12-16T14:00:40,pnj:N24K:buy,Nhẫn trơn PNJ 24K · Mua,125000000.0,luong
 2026-12-16T14:00:40,pnj:N24K:sell,Nhẫn trơn PNJ 24K · Bán,130000000.0,luong
 2026-12-16T18:00:42,xau,XAU/USD,3651.600098,usd_oz
+2026-12-17T16:00:58,petrol:Xăng E10 RON 95 mức 5,Xăng E10 RON 95 mức 5,20340.0,lit
+2026-12-17T20:00:42,xau,XAU/USD,3689.969971,usd_oz
