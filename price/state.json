@@ -22,10 +22,15 @@
  },
  "heartbeat_day": "2026-11-26",
  "watch": {},
- "last_check": 1798477247.1217318,
+ "last_check": 1798563643.043095,
  "offset": 460198766,
  "commands_set": true,
- "health": {},
+ "health": {
+  "check": {
+   "fails": 1,
+   "alerted": false
+  }
+ },
  "petrol_remind_day": "2026-11-26",
  "brent_ref": {
   "value": 90.55,
